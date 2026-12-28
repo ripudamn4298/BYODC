@@ -6,7 +6,8 @@
 // is now routed through Web Audio and its level set with a GainNode, which iOS respects;
 // muting also sets the element's own .muted flag, which iOS honours too. Where Web Audio is
 // unavailable it falls back to .volume as before.
-const TRACK = 'bg-music/' + encodeURIComponent('ES_283919_77 Cycles - Lennon Hutton.mp3');
+// the bed plays faint and mono, so a 64 kbps mono copy (1.3 MB, not 5.5 MB) sounds the same; the original stays in bg-music/
+const TRACK = 'bg-music/77-cycles-mono-64k.mp3';
 const BASE_VOL = 0.09;   // faint bed — always beneath the task SFX
 
 export const Music = {
@@ -18,6 +19,7 @@ export const Music = {
     this.playing = true;
     const a = this.el = new Audio(TRACK);
     a.loop = true;
+    a.preload = 'none';   // nothing is fetched until it can actually play (a tap): it no longer competes with the page
     a.playbackRate = 0.75;
     try { a.preservesPitch = false; a.mozPreservesPitch = false; a.webkitPreservesPitch = false; } catch (e){}
     try {

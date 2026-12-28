@@ -1,0 +1,11 @@
+# Cloudflare reads this file and does not serve it. These files never change once added, so a browser
+# may keep them for a year instead of re-checking each one on every visit. If one of them ever has to
+# change, give it a new name (or a new folder), or returning visitors keep the old copy.
+/animation-frames-webp/*
+  Cache-Control: public, max-age=31536000, immutable
+/animation-frames-webp-m/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/bg-music/*
+  Cache-Control: public, max-age=31536000, immutable

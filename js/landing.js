@@ -7,7 +7,11 @@ import { $, el, RM, clamp } from './engine/util.js';
 
 /* ---------------- the frames ---------------- */
 const FRAME_COUNT = 151;
-const framePath = i => `animation-frames-webp/ezgif-frame-${String(i + 1).padStart(3, '0')}.webp`;
+// phones (shortest side 500 px or less) get frames 1280 px wide: the band they fill upright is about
+// 1,200 device pixels, and on its side the drawing is only a faded texture. Tablets and desktops draw it
+// up to about 2,100 device pixels wide, so they keep the full 2568 px frames.
+const FRAME_DIR = Math.min(screen.width, screen.height) <= 500 ? 'animation-frames-webp-m' : 'animation-frames-webp';
+const framePath = i => `${FRAME_DIR}/ezgif-frame-${String(i + 1).padStart(3, '0')}.webp`;
 
 // where the camera RESTS for each phase (0-indexed frames):
 //   0   — the rack in its room, cables overhead          (01 · THE DATA CENTRE)
@@ -103,16 +107,20 @@ function artifact(){
   // until a frame arrives we draw the nearest loaded one below it
   const imgs = new Array(FRAME_COUNT).fill(null);
   const loaded = new Array(FRAME_COUNT).fill(false);
+  // the order they load in: the first frame, then every 16th, 8th, 4th, 2nd, then the rest, so the whole
+  // scroll works early with coarse steps that fill in, rather than the end arriving last
+  const ORDER = (() => { const o = [], seen = new Set(); for (const s of [FRAME_COUNT, 16, 8, 4, 2, 1]) for (let i = 0; i < FRAME_COUNT; i += s) if (!seen.has(i)) { seen.add(i); o.push(i); } return o; })();
   let next = 0;
   function pump(){
     if (next >= FRAME_COUNT) return;
-    const i = next++;
+    const i = ORDER[next++];
     const im = new Image();
     im.onload = () => { imgs[i] = im; loaded[i] = true; if (i === nearest(target)) drawn = -1; pump(); };
     im.onerror = () => pump();
     im.src = framePath(i);
   }
-  for (let k = 0; k < 8; k++) pump();
+  pump();   // the first frame alone, then six at a time, so it is not queued behind the rest
+  setTimeout(() => { for (let k = 0; k < 5; k++) pump(); }, 0);
 
   function nearest(i){
     i = Math.round(clamp(i, 0, FRAME_COUNT - 1));
