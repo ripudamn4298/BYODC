@@ -20,6 +20,7 @@
 // not from the order the player happened to click, so a replay lands on exactly the same
 // drawing as a live run. Every visual change runs through Anim.tween, which is replay-aware.
 import { el, svgEl, waitFor } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -184,6 +185,15 @@ export async function step2(){
       addLink(Number(a.slice(1)), Number(b.slice(1)));
       SFX.hop();
       if (wired === 3) hint.textContent = 'TWO GPUS STILL HAVE NO LINK';
+    });
+    cue(() => {
+      const shape = id => board.nodes.find(n => n.id === id).shape;
+      const open = PAIRS.filter(p => !drawn.has(p.n)), on = board.armed;
+      if (!open.length) return null;
+      if (on == null) return { tap: shape(`g${open[0].a}`), label: 'CLICK THIS GPU' };
+      const pair = open.find(p => `g${p.a}` === on || `g${p.b}` === on);
+      if (!pair) return { tap: shape(on), label: 'CLICK TO LET GO OF THIS GPU' };
+      return { tap: shape(`g${pair.a}` === on ? `g${pair.b}` : `g${pair.a}`), label: 'CLICK THIS GPU TO LINK THEM' };
     });
     await waitFor(() => wired >= 6, { hold: 400 });
     hint.textContent = '';

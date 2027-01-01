@@ -525,6 +525,12 @@ re-break:
   what the player saw. No `Math.random`, no `Date.now`, no bare `setTimeout` driving a visual.
 - **Colour stays semantic per §1a.** Readout chips do not default to blue; a chip earns
   `.live` / `.state-on` only when it is showing a live signal or a logic 1.
+- **A card with no Next button must carry a cue** (Ripu, 2026-11-05). If the learner has not acted
+  after 4 seconds, `js/engine/cue.js` rings the control and points at it. Call `cue(() => spec)` in
+  the live branch of the `flow.ask`, after the replay check: `{ tap }`, `{ hold }`, `{ drag, to }`
+  or `{ slide, to }`, with a short `label`. The function runs each time a cue is due, so return only
+  what is still left to do. On a decision or a puzzle, ring every choice and give no answer away
+  (`placer.openCue`, not `placer.nextCue`).
 
 ## 7. QUALITY FLOOR
 Responsive ≥360px. Keyboard: all interactive SVG elements tabbable (`tabindex`, Enter/Space).

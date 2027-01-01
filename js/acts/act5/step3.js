@@ -23,6 +23,7 @@
 // the same state live or on replay. No Math.random,
 // no Date.now, no setTimeout driving a visual.
 import { waitFor, svgEl } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -282,6 +283,7 @@ export async function step3(){
       await moveTo(rungs(), 380);
       return replay;
     }
+    cue(() => ({ tap: seg.el.querySelector('[data-label="liquid"]'), label: 'CLICK LIQUID COOLING' }));
     await waitFor(() => cooling === 'liquid', { hold: 400 });
     return cooling;
   });
@@ -320,6 +322,7 @@ export async function step3(){
       paint(shown);
       return replay;
     }
+    cue(() => ({ tap: [slider.input, seg.el], label: 'USE THESE TO FIT THE LOAD' }));
     let hintId = null;
     const ep = flow._epoch;
     onCoolPick = () => { noteT.textContent = ''; if (hintId) clearTimeout(hintId); hintId = null; };

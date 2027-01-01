@@ -18,6 +18,7 @@
 // setTimeout loop, and each flow.ask replay branch lands on the same end state as the
 // live run (both feedback wires drawn, the latch settled with MEMORY dark, then lit).
 import { svgEl, el, waitFor, svgPt } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -120,6 +121,7 @@ export async function step3(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ setHold(false); holdBtn.disabled = true; return replay; }
+    cue(() => ({ hold: holdBtn, label: 'PRESS AND HOLD, THEN LET GO' }));
     await waitFor(() => pressedOnce && !held, { hold: 420 });
     holdBtn.disabled = true;
     return true;
@@ -267,6 +269,7 @@ export async function step3(){
     });
 
     setTarget(0);
+    cue(() => (busy || done ? null : { tap: hit, label: 'CLICK THIS PIN' }));
     await waitFor(() => done, { hold: 200 });
     svg.removeEventListener('pointermove', move);
     marks.remove();
@@ -335,10 +338,10 @@ export async function step3(){
 
   /* ---- CARDS 8 and 9 — what a press does ---- */
   stage.clearFocus();
-  makeMomentary(controls, 'HOLD S',
+  const holdS = makeMomentary(controls, 'HOLD S',
     () => { SFX.click(); setHeld = true; pressedS = true; recompute(); },
     () => { setHeld = false; recompute(); });
-  makeMomentary(controls, 'HOLD R',
+  const holdR = makeMomentary(controls, 'HOLD R',
     () => { SFX.click(); resetHeld = true; pressedR = true; recompute(); },
     () => { resetHeld = false; recompute(); });
 
@@ -364,6 +367,7 @@ export async function step3(){
       setHeld = false; resetHeld = false; g1out = true; g2out = false; recompute();
       return replay;
     }
+    cue(() => ({ hold: holdS, label: 'HOLD S, THEN LET GO' }));
     await waitFor(() => pressedS && g1out && !setHeld && !resetHeld, { hold: 700 });
     return 1;
   });
@@ -376,6 +380,7 @@ export async function step3(){
       setHeld = false; resetHeld = false; g1out = false; g2out = true; recompute();
       return replay;
     }
+    cue(() => ({ hold: holdR, label: 'HOLD R, THEN LET GO' }));
     await waitFor(() => pressedR && !g1out && !setHeld && !resetHeld, { hold: 700 });
     return 0;
   });

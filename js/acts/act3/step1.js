@@ -23,6 +23,7 @@
 // flow.ask, so a replay draws exactly the crystal the player saw. No Math.random, no
 // Date.now, no bare setTimeout loops.
 import { svgEl, el, sleep, waitFor } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -360,6 +361,10 @@ export async function step1(){
         busy = false;
       });
     }
+    cue(() => {
+      const next = ['fast', 'right', 'slow'].find(m => !order.includes(m));
+      return busy || !next ? null : { tap: testBtns[next], label: 'CLICK TO TEST THIS SPEED' };
+    });
     await waitFor(() => order.length === 3 && !busy, { hold: 320 });
     return { seed: seedNum, order };
   });

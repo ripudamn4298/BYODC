@@ -22,6 +22,7 @@
 // the seed is recorded as the first card's answer through flow.ask, so a replay rebuilds
 // the same wafer. Every visual change runs through Anim.tween or sleep, both replay-aware.
 import { el, slug, sleep, svgEl } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -483,6 +484,7 @@ export async function step4(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); slotRect.style.opacity = '0'; return replay; }
+    cue(placer.nextCue('DRAG THE DIE ONTO THE OUTLINE'));
     const cancel = flow.hintAfter(15000,
       `The die still has to go onto the substrate. Drag it down onto the dashed outline, or
        click the die once and then click the outline.`);

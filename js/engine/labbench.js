@@ -15,6 +15,7 @@ import { leadPath } from './reallife.js';
 import { SFX } from './sfx.js';
 import { guide } from './guide.js';
 import { flow } from './flow.js';
+import { cue } from './cue.js';
 import { slideInPanel, pointerDrag } from './components.js';
 
 /* ---------- the board ---------- */
@@ -1417,6 +1418,13 @@ function makeBench(svg, panelG, spec){
       show.addEventListener('click', () => { const g = spec.goals[goal]; if (g) loadBuild(g); });
       how.addEventListener('click', () => { SFX.click(); startWalk(true); });
       if (store.get(SEEN)) check({ quiet: true }); else startWalk(false);
+      /* a walkthrough build step hides Next. Its holes carry their own labels on the board, so the
+         cue only points at the part to pick from the tray. */
+      cue(() => {
+        const b = building();
+        return !b || b[0] === 'wire' || tool === b[0] ? null
+          : { tap: tray.querySelector(`.bench-tile[data-type="${b[0]}"]`), label: 'CLICK THIS PART' };
+      });
       return new Promise(res => next.addEventListener('click', () => {
         SFX.click();
         if (walk >= 0){

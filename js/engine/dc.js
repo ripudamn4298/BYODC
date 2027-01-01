@@ -180,5 +180,6 @@ export function makeTopoBoard(svg){
     });
   }
 
-  return { g, nodes, links, addNode, drawLink, killNode, allReachable, enableWiring, linkExists };
+  return { g, nodes, links, addNode, drawLink, killNode, allReachable, enableWiring, linkExists,
+    get armed(){ return armed; } };
 }

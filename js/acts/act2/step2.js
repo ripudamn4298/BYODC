@@ -18,6 +18,7 @@
 // Math.random, no bare setTimeout loop, and every interaction is recorded through
 // flow.ask as the value it left behind, so a replay lands where the live run landed.
 import { svgEl, sleep, waitFor } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -100,6 +101,7 @@ export async function step2(){
   stage.focus(bits.g, { label: 'make this read 9', at: 'top' });
   await flow.ask(async replay => {
     if (replay !== undefined){ toggle.set(9, true); bits.set(9); return replay; }
+    cue(() => ({ tap: toggle.el, label: 'CLICK THESE TO LIGHT THE LAMPS' }));
     cancelHint = flow.hintAfter(11000,
       `<b>Your goal is to make the row read 9.</b> 9 is 8 + 1, so light the 8 lamp and the 1
        lamp and leave 4 and 2 dark.`);
@@ -315,6 +317,7 @@ export async function step2(){
     says which question that box answers.`);
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.openCue('DRAG ONE INTO A BOX'));
     cancelHint = flow.hintAfter(14000,
       `<b>Your goal is to fill all five boxes.</b> The two boxes on the top row take the two
        XOR gates. The two <b>both</b> boxes take the two AND gates. The box feeding CARRY
@@ -375,6 +378,7 @@ export async function step2(){
     OUT reads 1.</b>`);
   await flow.ask(async replay => {
     if (replay !== undefined){ setABC(replay[0], replay[1], replay[2], true); return replay; }
+    cue(() => ({ tap: [segA.el, segB.el, segC.el], label: 'CLICK THESE TO SET THE INPUTS' }));
     cancelHint = flow.hintAfter(13000,
       `<b>Your goal is SUM 0 and CARRY OUT 1.</b> Try A = 1, B = 1, carry in = 0. Because
        both digits are 1, the column cannot hold the answer.`);
@@ -542,6 +546,7 @@ export async function step2(){
       await ripple(replay[0], replay[1]);
       return replay;
     }
+    cue(() => ({ tap: [toggleA4.el, toggleB4.el], label: 'CLICK THE BITS TO SET A AND B' }));
     cancelHint = flow.hintAfter(13000,
       `<b>Your goal is A = 5 and B = 3.</b> 5 is 4 + 1 and 3 is 2 + 1. Tap the bit buttons
        until the readouts say 5 and 3.`);

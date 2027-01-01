@@ -10,6 +10,7 @@
 // flow.ask, so a replay draws exactly the wafer the player saw. Math.random is used only
 // to pick that seed, inside the live branch, and never to place anything.
 import { waitFor, svgEl, el, slug } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -318,6 +319,7 @@ export async function step3(){
 
   const pick1 = await flow.ask(async replay => {
     if (replay !== undefined){ setSize(replay); seg.set(replay); return replay; }
+    cue(() => ({ tap: seg.el, label: 'CLICK A SIZE' }));
     const cancel = hintLater(15000,
       `<b>The target is still $${TARGET_A} per good die.</b> Small dies pack more copies
        onto the wafer, and each one is a smaller target for a speck.`);
@@ -426,6 +428,7 @@ export async function step3(){
 
   const pick2 = await flow.ask(async replay => {
     if (replay !== undefined){ setSize(replay); seg.set(replay); return replay; }
+    cue(() => ({ tap: seg.el, label: 'CLICK A SIZE' }));
     const cancel = hintLater(15000,
       `<b>The target is still $${TARGET_B} per good die.</b> With this much dust the large
        size loses about half its dies, and small is the only size with enough good dies

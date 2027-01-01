@@ -16,6 +16,7 @@
 // regenerates exactly the same six numbers. Every animation runs on Anim.tween or sleep,
 // both replay-aware; no bare setTimeout loop, no Math.random, no Date.now.
 import { el, svgEl, slug, sleep } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -507,6 +508,11 @@ export async function step5(){
       return replay;
     }
 
+    cue(() => {
+      if (armed) return { tap: bins.map(b => b.rect), label: 'CLICK THE BIN ITS RATING FALLS IN' };
+      const c = chips.find(x => !placed.has(x));
+      return c ? { tap: c.g, label: 'CLICK THIS CHIP' } : null;
+    });
     await new Promise(resolve => {
       chips.forEach(c => {
         c.g.setAttribute('tabindex', '0');

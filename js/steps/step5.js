@@ -21,6 +21,7 @@ import { newStage } from '../engine/stage.js';
 import { CurrentFlow } from '../engine/pathflow.js';
 import { labBench, BENCHES } from '../engine/labbench.js';
 import { makeLamp, makeChip, makeSeg, makePlacer, makeRaisedTiles, slideInPanel } from '../engine/components.js';
+import { cue } from '../engine/cue.js';
 import { breadboard, dip, jumper } from '../engine/reallife.js';
 
 /* ---------- geometry, in the stage's 720×480 user units ---------- */
@@ -501,6 +502,7 @@ export async function step5(){
   });
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.openCue('DRAG ONE INTO A SLOT'));
     await placer.done;
     return true;
   });
@@ -575,6 +577,7 @@ export async function step5(){
   const t1 = guide.task('Set the input to 0 and watch the output lamp.');
   await flow.ask(async replay => {
     if (replay !== undefined){ setIN(replay, true); return replay; }
+    cue(() => ({ tap: seg.el.querySelector('[data-label="in-0"]'), label: 'CLICK IN = 0' }));
     cancelHint = flow.hintAfter(12000, `The two buttons under the stage set the input.
       Press <b>IN = 0</b>.`);
     await waitFor(() => OUT === 1, { hold: 400 });
@@ -588,6 +591,7 @@ export async function step5(){
   const t2 = guide.task('Now set the input to 1.');
   await flow.ask(async replay => {
     if (replay !== undefined){ setIN(replay, true); return replay; }
+    cue(() => ({ tap: seg.el.querySelector('[data-label="in-1"]'), label: 'CLICK IN = 1' }));
     cancelHint = flow.hintAfter(12000, `Press <b>IN = 1</b>. The output should go dark.`);
     await waitFor(() => OUT === 0, { hold: 400 });
     if (cancelHint){ cancelHint(); cancelHint = null; }
@@ -621,6 +625,7 @@ export async function step5(){
   flips = 0;
   await flow.ask(async replay => {
     if (replay !== undefined){ setIN(replay, true); return replay; }
+    cue(() => ({ tap: seg.el.querySelector(IN === 0 ? '[data-label="in-1"]' : '[data-label="in-0"]'), label: 'CLICK TO FLIP THE INPUT' }));
     await waitFor(() => flips >= 2, { hold: 400 });
     return IN;
   });

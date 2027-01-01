@@ -9,6 +9,7 @@
 // 7 is 111, so every bit in the grid is a real 1 and the pile honestly counts.
 // Worked example throughout: 7 × 7 + 15 = 49 + 15 = 64 = 1000000.
 import { svgEl, sleep } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -139,6 +140,10 @@ export async function step2(){
       return replay;
     }
     const lit = [false, false, false];
+    cue(() => {
+      const j = lit.indexOf(false);
+      return j < 0 ? null : { tap: rowB.cells[j].r, label: 'CLICK THIS BIT' };
+    });
     const cancelHint = flow.hintAfter(15000, `Tap each of the three bottom cells. Each one prints a full row of ANDs.`);
     await new Promise(resolve => {
       for (let j = 0; j < 3; j++){
@@ -305,6 +310,10 @@ export async function step2(){
     const cancelHint = flow.hintAfter(15000, `Tap any column with three dots or more. Three dots become two, and one carries into the column on the left.`);
     let crushed = 0, busy = false;
     refreshHot();
+    cue(() => {
+      const col = busy ? null : board.cols.find(c => board.heightOf(c.i) >= 3);
+      return col ? { tap: col.hit, label: 'CLICK THIS COLUMN' } : null;
+    });
     await new Promise(resolve => {
       board.cols.forEach(col => {
         col.hit.setAttribute('tabindex', '0');

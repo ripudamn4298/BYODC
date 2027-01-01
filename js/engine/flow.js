@@ -10,6 +10,7 @@ import { SFX } from './sfx.js';
 import { guide } from './guide.js';
 import { hud } from './hud.js';
 import { Music } from './music.js';
+import { clearCue } from './cue.js';
 
 export const flow = {
   steps: [],
@@ -38,6 +39,7 @@ export const flow = {
     } else {
       v = await fn(undefined);
       if (ep !== this._epoch) return new Promise(() => {});   // abandoned run: freeze
+      clearCue();
       this.answers.push(v);
       if (this.onAnswer) this.onAnswer(this.stepIndex, this.answers.length);   // a live answer: the next card is reached
     }
@@ -92,6 +94,7 @@ export const flow = {
     // same step ⇒ same random stream, so a replay draws what the live run drew
     reseed(0x9E3779B9 ^ (stepIndex * 0x85EBCA6B));
     cancelAllWaits();
+    clearCue();
     this._hints.forEach(id => clearTimeout(id));
     this._hints.clear();
     Anim.clear();

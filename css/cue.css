@@ -1,0 +1,16 @@
+/* action cues: js/engine/cue.js. They sit above the course and under the dialogs, and take no clicks. */
+.cue{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .18s}
+.cue.in{opacity:1}
+.cue svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cue-ring{fill:rgba(226,114,91,.13);stroke:var(--btn-accent);stroke-width:3;animation:cuePulse 1.1s ease-in-out infinite}
+.cue-arrow{fill:var(--btn-accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;animation:cueBob .9s ease-in-out infinite}
+.cue-case{fill:none;stroke:var(--paper-high);stroke-width:8;stroke-linecap:round;opacity:.85}
+.cue-line{fill:none;stroke:var(--btn-accent);stroke-width:4;stroke-dasharray:10 8;animation:cueMarch .6s linear infinite}
+.cue-head{fill:var(--btn-accent);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.cue-label{position:absolute;left:0;top:0;max-width:calc(100vw - 16px);padding:5px 9px 4px;border-radius:6px;white-space:nowrap;
+  font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.1em;
+  background:var(--btn-accent);color:var(--ink);border:1.5px solid var(--ink)}
+@keyframes cuePulse{0%,100%{stroke-opacity:1;stroke-width:3}50%{stroke-opacity:.45;stroke-width:5}}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes cueMarch{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){ .cue-ring,.cue-arrow,.cue-line{animation:none} }

@@ -5,6 +5,7 @@
 // wires whose DRAWN WIDTH is the delivery rate: one wire per number per cycle. Two
 // counters, NEEDED PER CYCLE and DELIVERED PER CYCLE, sit under the side that drives them.
 import { waitFor, sleep, svgEl } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide } from '../../engine/guide.js';
@@ -256,6 +257,7 @@ export async function step5(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ setRig(replay.lanes, replay.stacks); return replay; }
+    cue(() => ({ tap: [laneSlider.input, stackSlider.input], label: 'SLIDE THESE TO REACH 90%' }));
     const cancel = flow.hintAfter(14000, `Sixteen lanes ask for sixteen numbers a cycle, and
       one stack sends four. Add stacks, or build fewer lanes, until utilization reads <b>90% or
       better</b> and no wire is drawn faint.`);

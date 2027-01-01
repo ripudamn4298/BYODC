@@ -26,6 +26,7 @@
 // only in the live branch. Progress is driven by Anim.tween and the shared Anim ticker,
 // never a bare setTimeout loop.
 import { svgEl, el, waitFor, slug, RM } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -186,6 +187,15 @@ export async function step4(){
     board.enableWiring(() => { SFX.hop(); cancelHint1(); refreshCables(); }, {
       validPair: (a, b) => (a[0] === 'r' && b[0] === 's') || (a[0] === 's' && b[0] === 'r'),
     });
+    cue(() => {
+      const on = board.armed;
+      const free = racks.find(r => uplinks(r.id) < switchNodes.length);
+      if (on == null) return free ? { tap: free.shape, label: 'CLICK THIS RACK' } : null;
+      const other = on[0] === 'r' ? switchNodes.find(s => !board.linkExists(on, s.id))
+        : racks.find(r => !board.linkExists(r.id, on));
+      return other ? { tap: other.shape, label: on[0] === 'r' ? 'NOW CLICK THIS SWITCH' : 'NOW CLICK THIS RACK' }
+        : { tap: board.nodes.find(n => n.id === on).shape, label: 'CLICK TO LET GO' };
+    });
     await waitFor(wiredOk, { hold: 500 });
     cancelHint1();
     SFX.success();
@@ -331,6 +341,14 @@ export async function step4(){
       return replay;
     }
     if (!RM) Anim.add(tick);
+    cue(() => {
+      const on = board2.armed, cut = stranded()[0];
+      const shape = id => board2.nodes.find(n => n.id === id).shape;
+      if (!cut) return null;
+      if (on == null) return { tap: cut.shape, label: 'CLICK THIS CUT-OFF RACK' };
+      if (on[0] === 'r') return { tap: shape(`s${1 - deadIdx}`), label: 'NOW CLICK THE SWITCH THAT IS UP' };
+      return { tap: cut.shape, label: 'NOW CLICK THIS RACK' };
+    });
     board2.enableWiring((a, b) => {
       SFX.hop(); cancelHint2(); added.push([a, b]); refreshRepair();
     }, {

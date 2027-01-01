@@ -15,6 +15,7 @@
 // replaying, and each interaction records the register value, the addend, the cycle count
 // and whether the register has wrapped, so a replay lands where the live run landed.
 import { svgEl, el, sleep, waitFor } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -198,6 +199,7 @@ export async function step4(){
   });
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.openCue('DRAG ONE INTO A SLOT'));
     await placer.done;
     return true;
   });
@@ -361,6 +363,9 @@ export async function step4(){
       setWrapMark(replay.w);
       return replay;
     }
+    cue(() => (addBits.value === 0
+      ? { tap: addBits.el, label: 'CLICK A SWITCH TO SET THE ADDEND' }
+      : { tap: runBtn, label: 'CLICK TO RUN ONE CYCLE' }));
     const cancel = flow.hintAfter(16000, `Tap a switch under the stage to set the addend,
       then press RUN ONE CYCLE three times.`);
     onTouch = cancel;
@@ -416,6 +421,7 @@ export async function step4(){
       setWrapMark(replay.w);
       return replay;
     }
+    cue(() => ({ tap: [addBits.el, runBtn], label: 'SET THE SWITCHES, THEN RUN A CYCLE' }));
     const cancel = flow.hintAfter(15000, `Make the register read 12. It reads 3 now, so an
       addend of 9 gets there in one cycle.`);
     onTouch = cancel;
@@ -473,6 +479,7 @@ export async function step4(){
       setWrapMark(replay.w);
       return replay;
     }
+    cue(() => ({ tap: runClockBtn, label: 'CLICK CLOCK: RUN' }));
     const cancel = flow.hintAfter(12000, `Press CLOCK: RUN under the stage.`);
     await new Promise(res => runClockBtn.addEventListener('click', () => {
       if (busy) return;

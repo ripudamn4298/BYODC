@@ -16,6 +16,7 @@ import { newStage } from '../engine/stage.js';
 import { Field } from '../engine/field.js';
 import { PathFlow, CurrentFlow } from '../engine/pathflow.js';
 import { buildLattice, wiggleBonds, dopeN, dopeP, setHoleBias, destroyLattice } from '../engine/lattice.js';
+import { cue } from '../engine/cue.js';
 import { makeLamp, makeBattery, slideInPanel } from '../engine/components.js';
 import { labBench, BENCHES } from '../engine/labbench.js';
 
@@ -192,6 +193,7 @@ export async function step1(){
       mode = 'tap';
       await flow.ask(async replay => {
         if (replay !== undefined) return true;
+        cue(() => ({ tap: hero.pos, label: 'CLICK THIS ATOM' }));
         await new Promise(res => { onTap = res; });
         return true;
       });
@@ -244,6 +246,10 @@ export async function step1(){
       });
       mode = 'dope';
       const picked = [];
+      cue(() => {
+        const open = lat.atoms.filter(a => a.pos.classList.contains('dopable-hint'));
+        return open.length ? { tap: open[Math.floor(open.length / 2)].pos, label: 'CLICK ANY DASHED ATOM' } : null;
+      });
       await new Promise(res => {
         onDopeClick = async a => {
           a.pos.classList.remove('dopable-hint', 'p-hint', 'n-hint');

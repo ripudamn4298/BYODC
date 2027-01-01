@@ -22,6 +22,7 @@
 // without recording anything; every visual change rides Anim.tween or sleep, both
 // replay-aware; every interaction resolves through flow.ask.
 import { svgEl, el, waitFor, sleep } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -532,6 +533,7 @@ export async function step2(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.openCue('DRAG ONE INTO THE NEXT SLOT'));
     await placer.done;
     return true;
   });
@@ -685,6 +687,7 @@ export async function step2(){
       nudgeWrap.querySelectorAll('button').forEach(b => { b.disabled = true; });
       return replay;
     }
+    cue(() => ({ tap: nudgeWrap, label: 'CLICK THESE TO MOVE THE MASK' }));
     await waitFor(() => align.offset.x === 0 && align.offset.y === 0, { hold: 400 });
     paintMove('var(--green)');
     align.lock();

@@ -22,6 +22,7 @@ import { flow } from '../engine/flow.js';
 import { newStage } from '../engine/stage.js';
 import { CurrentFlow, PathFlow } from '../engine/pathflow.js';
 import { makeLamp, makeBattery, makeSlider, makePlacer, slideInPanel } from '../engine/components.js';
+import { cue } from '../engine/cue.js';
 import { SHEEN, to92 } from '../engine/reallife.js';   // Course restructure (2026-10-25): to18 no longer drawn
 import { labBench, BENCHES } from '../engine/labbench.js';
 import { makeDepletionBands, makeOvershootDemo } from '../engine/junction.js';
@@ -190,6 +191,7 @@ export async function step3(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.nextCue('DRAG THIS INTO ITS SLOT'));
     await placer.done;
     return true;
   });
@@ -452,6 +454,7 @@ export async function step3(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ dial.set(replay); applyBias(replay); return replay; }
+    cue(() => ({ slide: dial.input, to: 0, label: 'SLIDE DOWN TO 0 µA' }));
     const cancel = flow.hintAfter(13000, `Turn the dial down to 0 µA. With no base current
       the emitter-side barrier goes back to full width and nothing crosses it.`);
     dial.input.addEventListener('input', cancel, { once: true });
@@ -465,6 +468,7 @@ export async function step3(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ dial.set(replay); applyBias(replay); return replay; }
+    cue(() => ({ slide: dial.input, to: 10, label: 'SLIDE UP TO 10 µA' }));
     const cancel = flow.hintAfter(13000, `Push the dial all the way to 10 µA.`);
     dial.input.addEventListener('input', cancel, { once: true });
     await waitFor(() => dial.value >= 9.8, { hold: 600 });

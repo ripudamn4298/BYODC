@@ -17,6 +17,7 @@
 // the A/B pair), so a replay lands on the same state as a live run. No Math.random, no
 // Date.now, no bare setTimeout driving a visual.
 import { svgEl, el, sleep } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide, info } from '../../engine/guide.js';
@@ -232,6 +233,7 @@ export async function step1(){
   });
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.openCue('DRAG ONE INTO A SLOT'));
     await placer.done;
     return true;
   });

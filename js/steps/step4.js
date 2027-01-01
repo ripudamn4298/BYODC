@@ -24,6 +24,7 @@ import { flow } from '../engine/flow.js';
 import { newStage } from '../engine/stage.js';
 import { CurrentFlow } from '../engine/pathflow.js';
 import { makeLamp, makeBattery, makeSlider, makeChip, makePlacer, cornerTicks, slideInPanel } from '../engine/components.js';
+import { cue } from '../engine/cue.js';
 import { iso, PAL, SHEEN, to92 } from '../engine/reallife.js';
 import { labBench, BENCHES } from '../engine/labbench.js';
 
@@ -269,6 +270,7 @@ export async function step4(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ wellPlacer.autoPlace(); return replay; }
+    cue(wellPlacer.nextCue('DRAG THIS ONTO THE DASHED END'));
     await wellPlacer.done;
     return true;
   });
@@ -325,6 +327,7 @@ export async function step4(){
   // no focus: this card is a decision, and both tiles have to stay bright and draggable
   await flow.ask(async replay => {
     if (replay !== undefined){ oxPlacer.autoPlace(); return replay; }
+    cue(oxPlacer.openCue('DRAG ONE ONTO THE GAP'));
     await oxPlacer.done;
     return true;
   });
@@ -354,6 +357,7 @@ export async function step4(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ gtPlacer.autoPlace(); return replay; }
+    cue(gtPlacer.nextCue('DRAG THE PAD ONTO THE GLASS'));
     await gtPlacer.done;
     return true;
   });
@@ -596,6 +600,7 @@ export async function step4(){
     denser and more current flows. <b>Your goal is to switch it fully on, above 2.6 V.</b>`);
   await flow.ask(async replay => {
     if (replay !== undefined){ slider.set(replay); apply(replay); return replay; }
+    cue(() => ({ slide: slider.input, to: 2.6, label: 'SLIDE UP TO 2.6 V' }));
     const cancel = flow.hintAfter(14000, 'Drag the gate voltage slider under the stage up to 2.6 V or more.');
     slider.input.addEventListener('input', cancel, { once: true });
     await waitFor(() => slider.value >= 2.6, { hold: 500 });
@@ -608,6 +613,7 @@ export async function step4(){
     below 1.2 V. <b>Your goal is to switch it fully off, below 0.3 V.</b>`);
   await flow.ask(async replay => {
     if (replay !== undefined){ slider.set(replay); apply(replay); return replay; }
+    cue(() => ({ slide: slider.input, to: 0.3, label: 'SLIDE DOWN TO 0.3 V' }));
     const cancel = flow.hintAfter(14000, 'Drag the gate voltage slider back down to 0.3 V or less.');
     slider.input.addEventListener('input', cancel, { once: true });
     await waitFor(() => slider.value <= 0.3, { hold: 500 });

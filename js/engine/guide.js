@@ -3,6 +3,7 @@
 import { $, el, slug, RM } from './util.js';
 import { SFX } from './sfx.js';
 import { flow } from './flow.js';
+import { cue } from './cue.js';
 
 /* An i button inside a card's text (N-143): a brief line can stay brief, and the fuller
    explanation opens under the card on request. Opening it is not an answer, so nothing here
@@ -258,6 +259,10 @@ export const guide = {
         check.disabled = true; check.classList.add('used');
       };
       if (replay !== undefined){ applyCorrect(); return true; }
+      cue(() => {
+        const empty = cells.find(c => c.state === null);
+        return empty ? { tap: empty, at: 'right', label: 'CLICK' } : { tap: check, label: 'CLICK TO CHECK YOUR TABLE' };
+      });
       return new Promise(res => {
         check.addEventListener('click', () => {
           SFX.click();

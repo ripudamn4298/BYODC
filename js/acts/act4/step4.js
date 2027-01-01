@@ -8,6 +8,7 @@
 // and "edge" arrive only after those counts exist, and only as 2 × 2 = 4 next to
 // 128 × 128 = 16,384.
 import { sleep, waitFor, svgEl, svgPt } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide } from '../../engine/guide.js';
@@ -161,6 +162,11 @@ export async function step4(){
 
   await flow.ask(async replay => {
     if (replay !== undefined){ parkAll(); return replay; }
+    cue(() => {
+      const tile = tiles.find(t => t.g.style.display !== 'none');
+      const i = tile ? sys.cells.findIndex(c => WEIGHTS[c.r][c.c] === tile.v) : -1;
+      return i < 0 ? null : { drag: tile.g, to: ghosts[i], label: 'DRAG THIS ONTO ITS REGISTER' };
+    });
 
     const cancelHint = flow.hintAfter(15000,
       `Every empty register shows the number it wants. Drag that number onto it.`);

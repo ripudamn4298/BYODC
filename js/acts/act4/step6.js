@@ -6,6 +6,7 @@
 // Determinism: every interaction goes through flow.ask, the power ramp and the loss values
 // are fixed sequences, and every visual change rides Anim.tween or sleep, both replay-aware.
 import { laneIcon, tensorCoreIcon } from '../../art/icons.js';
+import { cue } from '../../engine/cue.js';
 import { sleep, el, svgEl } from '../../engine/util.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
@@ -311,6 +312,7 @@ export async function step6(){
       runBtn.disabled = true; runBtn.classList.add('used');
       return replay;
     }
+    cue(() => ({ tap: runBtn, label: 'CLICK TO RUN A TRAINING PASS' }));
     const cancel = flow.hintAfter(12000, `The button is under the stage: RUN A TRAINING PASS. Click it
       three times.`);
     for (let i = 0; i < passes.length; i++){

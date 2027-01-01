@@ -22,6 +22,7 @@
 // Determinism: every card boundary is a flow.ask, every visual change rides Anim.tween or
 // sleep, and no value is generated, so a replay lands where the live run landed.
 import { sleep, el, svgEl } from '../../engine/util.js';
+import { cue } from '../../engine/cue.js';
 import { Anim } from '../../engine/anim.js';
 import { SFX } from '../../engine/sfx.js';
 import { guide } from '../../engine/guide.js';
@@ -427,6 +428,7 @@ export async function step1(){
   await flow.ask(async replay => {
     if (replay !== undefined){ settleRack(); return replay; }
     let filled = 1, busy = false;
+    cue(() => (busy ? null : { tap: addBtn, label: 'CLICK TO ADD A NODE' }));
     await new Promise(res => {
       addBtn.addEventListener('click', async () => {
         if (busy || filled >= BAYS) return;

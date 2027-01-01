@@ -18,6 +18,7 @@ import { flow } from '../engine/flow.js';
 import { newStage } from '../engine/stage.js';
 import { CurrentFlow } from '../engine/pathflow.js';
 import { makeLamp, makeBattery, makeSlider, makeChip, makePlacer, slideInPanel } from '../engine/components.js';
+import { cue } from '../engine/cue.js';
 import { axialDiode, led } from '../engine/reallife.js';
 import { labBench, BENCHES } from '../engine/labbench.js';
 import { makeCarrierGrid, makeDepletionBands, hopElectrons, makeBarrierHill } from '../engine/junction.js';
@@ -276,6 +277,7 @@ export async function step2(){
     onto the dashed outline, or tap the block and then the outline.`);
   await flow.ask(async replay => {
     if (replay !== undefined){ placer.autoPlace(); return replay; }
+    cue(placer.nextCue('DRAG THE N BLOCK ONTO THE OUTLINE'));
     await placer.done;
     return true;
   });
@@ -455,6 +457,7 @@ export async function step2(){
     Each step up lowers the hill.`);
   await flow.ask(async replay => {
     if (replay !== undefined){ slider.set(replay); apply(replay); return replay; }
+    cue(() => ({ slide: slider.input, to: V_ON, label: 'SLIDE TO RAISE THE VOLTAGE' }));
     const cancel = flow.hintAfter(16000, `Keep raising the voltage. The hill gets shorter with every step up.`);
     // hintAfter writes through guide.note, which in card mode overwrites the
     // card, so it is cancelled the moment the player touches the dial
@@ -536,6 +539,7 @@ export async function step2(){
     stays dark.</b> Watch the depletion layer and the hill as you go.`);
   await flow.ask(async replay => {
     if (replay !== undefined){ slider.set(replay); apply(replay); return replay; }
+    cue(() => ({ slide: slider.input, to: 1.5, label: 'SLIDE ALL THE WAY UP' }));
     const cancel = flow.hintAfter(16000, `Drag the dial to the top of its range and look at the lamp.`);
     const off = () => { cancel(); slider.input.removeEventListener('input', off); };
     slider.input.addEventListener('input', off);

@@ -249,7 +249,21 @@ export function makePlacer({ svg, tiles, slots, validate, onWrong, onPlace }){
       if ((e.key === 'Enter' || e.key === ' ') && armed && !slot.value){ e.preventDefault(); place(armed, slot); checkAll(); }
     });
   });
-  return { done, autoPlace };
+  /* for cue(): the next tile and the first open slot. nextCue follows slot.correct, for a card that
+     has already said where each thing goes. openCue rings every loose tile, for a decision card. */
+  const loose = () => tiles.filter(t => !t.slot);
+  const openSlot = () => slots.find(s => !s.value);
+  const nextCue = label => () => {
+    const s = openSlot();
+    if (!s) return null;
+    const t = loose().find(x => x.value === s.correct) || loose()[0];
+    return t ? { drag: t.g, to: s.rect, label } : null;
+  };
+  const openCue = label => () => {
+    const s = openSlot(), t = loose();
+    return s && t.length ? { drag: t.map(x => x.g), to: s.rect, label } : null;
+  };
+  return { done, autoPlace, nextCue, openCue };
 }
 
 /* ---------- raised, floating tiles (REVIEW_NOTES N-043, N-044, N-046) ----------
