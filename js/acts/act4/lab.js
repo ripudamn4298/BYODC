@@ -616,8 +616,8 @@ export function labChips(){
    - Desktop: dual-channel DDR5-5600, 2 × 64 bits × 5,600 million transfers/s ÷ 8 = 89.6 GB/s.
    - H100 SXM: 5 HBM3 stacks in use, 5,120-bit bus, 3.35 TB/s (NVIDIA datasheet).
    - B200: HBM3e, 8 TB/s (NVIDIA DGX B200 datasheet).
-   - Rubin: HBM4 (2,048 data wires a stack, JEDEC JESD270-4, 2025), 288 GB and about
-     22 TB/s a GPU as announced by NVIDIA for 2026; secondary sources, checked 2026-10-25. */
+   - Rubin: HBM4 (2,048 data wires a stack, JEDEC JESD270-4, 2025), 288 GB and
+     19.2 TB/s a GPU on NVIDIA's Vera Rubin NVL72 page (its HGX page says 22 TB/s), checked 2027-01-01. */
 export function labMemCompare(){
   /* the desktop board */
   let pins = '';
@@ -671,7 +671,7 @@ export function labMemCompare(){
     ${row(332, 'DESKTOP CPU', 'DDR5, 2 STICKS', 0.0896, '0.09 TB/S', 'b-cpu')}
     ${row(364, 'H100 (2022)', 'HBM3', 3.35, '3.35 TB/S', 'b-h100')}
     ${row(396, 'B200 (2024)', 'HBM3E', 8, '8 TB/S', 'b-next')}
-    ${row(428, 'RUBIN (2026)', 'HBM4, ANNOUNCED', 22, '22 TB/S', 'b-next')}`;
+    ${row(428, 'RUBIN (2026)', 'HBM4, IN AN NVL72', 19.2, '19.2 TB/S', 'b-next')}`;
 
   return `<defs>${dieGrad('a4DieM')}<linearGradient id="ppLidM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e3dc"/><stop offset="1" stop-color="#b9b8ae"/></linearGradient></defs>
     ${cpu}${gpu}${bars}`;

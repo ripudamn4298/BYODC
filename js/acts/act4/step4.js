@@ -429,14 +429,15 @@ export async function step4(){
   const tcG = svgEl('g');
   tcG.innerHTML = `${tensorCoreIcon(560, 168, 96)}
     <text x="608" y="290" class="lbl-strong">TENSOR CORE</text>
-    <text x="608" y="306" class="lbl-faint" font-size="8">A BLOCK OF MAC UNITS</text>`;
+    <text x="608" y="306" class="lbl-faint" font-size="8">ALSO A BLOCK OF MAC UNITS</text>`;
   svg.appendChild(tcG);
   tcG.style.opacity = '0';
   await Anim.tween(320, p => { tcG.style.opacity = String(p); });
   guide.aha(`The data moves through it in beats, so its inventors named it after the heartbeat: a
     <b>systolic array</b>.`,
-    `A block of MAC units like this is what NVIDIA calls a <b>Tensor Core</b>.`);
-  stage.focus([world, tcG], { label: 'a block of MAC units', at: 'top', ring: false });
+    `Google's AI chip, the TPU, is built around one. NVIDIA's GPUs use a <b>Tensor Core</b>,
+     which is also a block of MAC units, but it reads its weights from the registers each time.`);
+  stage.focus([world, tcG], { label: 'two blocks of MAC units', at: 'top', ring: false });
   await guide.next();
   stage.clearFocus();
   await Anim.tween(240, p => { tcG.style.opacity = String(1 - p); });

@@ -315,7 +315,7 @@ export async function step5(){
     items: [
       { k: ['cpu', 'b-cpu'], hit: 'cpu', label: 'Desktop CPU', html: `It keeps its main memory on separate sticks on the circuit board, called <b>DDR5</b>. Two sticks reach the CPU over 128 data wires and deliver about 90 GB a second.` },
       { k: ['gpu', 'b-h100', 'b-cpu'], hit: 'gpu', label: 'H100', html: `Its HBM stacks sit beside the die on the interposer, so they can use 5,120 data wires in all. They deliver 3.35 TB a second, about 37 times the desktop's memory.` },
-      { k: ['b-cpu', 'b-h100', 'b-next'], hit: 'b-next', label: 'The newest', html: `NVIDIA's B200 (2024) reaches 8 TB a second. The next kind, <b>HBM4</b>, doubles each stack to 2,048 wires, and NVIDIA has announced its Rubin GPUs (2026) with about 22 TB a second.` },
+      { k: ['b-cpu', 'b-h100', 'b-next'], hit: 'b-next', label: 'The newest', html: `NVIDIA's B200 (2024) reaches 8 TB a second. The next kind, <b>HBM4</b>, doubles each stack to 2,048 wires, and NVIDIA lists its Rubin GPU (2026) at 19.2 TB a second in its NVL72 rack.` },
     ],
   });
   await guide.next();

@@ -222,13 +222,13 @@ export async function step3(){
   await fadeIn([dev], 380);
 
   /* one name per card, each on its own block of the device the learner just built */
-  guide.say(`The <b>emitter</b> sends out the electrons. It is small because its only job is to push
-    electrons into the block next to it.`);
+  guide.say(`The <b>emitter</b> sends out the electrons. It is doped far more heavily than the other
+    two blocks, so it has plenty of electrons to send.`);
   stage.focus(eRect, { label: 'emitter', at: 'top' });
   await guide.next();
 
-  guide.say(`The <b>base</b> is the thin P block in the middle. Every electron the emitter sends out
-    has to cross it.`);
+  guide.say(`The <b>base</b> is the thin, lightly doped P block in the middle. To reach the third block, an
+    electron has to cross it.`);
   stage.focus(bRect, { label: 'base', at: 'top' });
   await guide.next();
 
@@ -488,9 +488,9 @@ export async function step3(){
   /* Course restructure (2026-10-25): light-bulb card, "transistor count". Plain card, no
      eyebrow (COURSE_RESTRUCTURE_PROPOSAL.md §6). critic pass (2026-11-03): the NPN name goes
      on it, and the conventional-current recap is cut, because step 1 already agreed it. */
-  guide.say(`N, a thin P, then N: this is an <b>NPN transistor</b>, a switch with no moving parts. This
-    is what people mean when they talk about a chip's transistor count: a count of switches
-    like this one.`);
+  guide.say(`N, a thin P, then N: this is an <b>NPN transistor</b>, a switch with no moving parts. A
+    chip's transistor count is a count of switches. The billions in today's chips are a newer kind,
+    which you build in the next step.`);
   stage.focus(dev, { label: 'npn transistor', at: 'bottom' });
   await guide.next();
   stage.clearFocus();

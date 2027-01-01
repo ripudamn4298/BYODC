@@ -448,7 +448,8 @@ export async function step3(){
   await fadeIn([regBits.g, read], 300);
 
   guide.say(`One SR latch holds one bit. Four side by side are a <b>register</b>: a circuit that
-    holds a whole number. These four are holding 11.`);
+    holds a whole number. These four are holding 11.${info(`A register that follows a clock needs a few
+    more gates on each latch. You will meet them in the next step.`)}`);
   stage.focus(sceneC, { label: 'register', at: 'bottom' });
   await guide.next();
 

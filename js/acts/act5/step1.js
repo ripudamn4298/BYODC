@@ -454,7 +454,8 @@ export async function step1(){
 
   guide.aha(`Eight nodes at 7 kW each. One filled rack draws 56 kW, and it never drops. That
     is about forty-seven homes, from one rack.`,
-    `That is one rack: 8 nodes, 64 GPUs.`);
+    `That is 8 nodes and 64 GPUs. Liquid cooling makes them half as tall as many air-cooled nodes, so eight
+     fit. You set it up in step 4.`);
   stage.focus(powerG, { label: 'rack power', at: 'bottom', camera: false });
   await guide.next();
 
@@ -479,7 +480,8 @@ export async function step1(){
   rack.focus('front');
   await server.swapTo(rack);      // N-053: no flash of the stage between panels
   guide.lab(`Here is a rack in a university computing cluster, seen from the front: a steel cabinet about
-    2 metres tall, with servers bolted in one above another.`);
+    2 metres tall, with servers bolted in one above another. These four are cooled by air, so each is twice
+    as tall as one of yours.`);
   await guide.next();
   await rack.hide();
 }

@@ -621,7 +621,7 @@ export async function step2(){
   lab.focus('tc');
   guide.lab(`A <b>Tensor Core</b> is a block of MAC units that multiplies two small matrices
     in one go: in NVIDIA's V100 (2017), two 4 by 4 matrices, 64 multiply-accumulates every
-    clock beat. In step 4 you build a block like this yourself.`);
+    clock beat. In step 4 you build a block of MAC units yourself.`);
   await guide.next();
   await lab.hide();
 }

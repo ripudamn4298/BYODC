@@ -271,9 +271,9 @@ export async function step3(){
   segEnabled(true);
 
   // critic pass (2026-11-04): air and liquid are one card
-  guide.say(`Air cooling takes a lot of fan power, which is why cooling on the bar is ${air12.cool.toFixed(1)} MW.
-    <b>Liquid cooling</b> pumps water through plates on the chips, and water carries heat far better. Switch to
-    it and watch the bar.`);
+  guide.say(`Air struggles to carry more than about 50 kW of heat out of one rack, and each of
+    yours makes 56. It also takes ${air12.cool.toFixed(1)} MW on the bar. <b>Liquid cooling</b> pumps water through plates on the
+    chips, and water carries heat far better. Switch to it and watch the bar.`);
 
   await flow.ask(async replay => {
     if (replay !== undefined){

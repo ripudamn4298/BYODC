@@ -532,8 +532,8 @@ export async function step2(){
   slider.set(0);
   apply(0);
 
-  guide.say(`<b>Your goal is to turn the voltage all the way up and confirm that nothing
-    flows.</b> Watch the depletion layer and the hill as you go.`);
+  guide.say(`<b>Your goal is to turn the voltage all the way up and confirm that the lamp
+    stays dark.</b> Watch the depletion layer and the hill as you go.`);
   await flow.ask(async replay => {
     if (replay !== undefined){ slider.set(replay); apply(replay); return replay; }
     const cancel = flow.hintAfter(16000, `Drag the dial to the top of its range and look at the lamp.`);
@@ -544,8 +544,10 @@ export async function step2(){
     return slider.value;
   });
 
-  guide.say(`The depletion layer got wider and the hill got taller. In this direction, no
-    voltage gets an electron across.`);
+  guide.say(`The depletion layer got wider and the hill got taller. In this direction only a tiny
+    current leaks through, at most about ten millionths of an amp.${info(`Every diode has a limit. If the
+    reverse voltage goes high enough, the diode breaks down and starts to conduct. A common diode, the
+    1N4001, is rated for up to 50 volts.`)}`);
   stage.focus(hill.el, { label: 'taller barrier', at: 'top' });
   await guide.next();
 

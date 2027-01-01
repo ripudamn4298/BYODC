@@ -108,9 +108,9 @@ export async function step1(){
   await fade([cpu], 1, 320);
 
   // critic pass (2026-11-04): the machine and its control unit are one card
-  guide.say(`This is your Act 2 machine, a register, an adder and a clock in one loop, run billions
-    of times a second as a <b>CPU</b>. A real CPU core adds the biggest part of all, the <b>control
-    unit</b>, which reads each instruction and decides what to do next.`);
+  guide.say(`This is your Act 2 machine, a register, an adder and a clock in one loop. To become a
+    <b>CPU</b> core, it needs one more part, far bigger than the adder: the <b>control
+    unit</b>, which reads each instruction of a program and decides what to do next.`);
   stage.focus(cpu, { label: 'one cpu core', at: 'right' });
   await guide.next();
 

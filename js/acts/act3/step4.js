@@ -672,8 +672,8 @@ export async function step4(){
   lidTop.removeAttribute('transform');
   SFX.dope();
 
-  guide.say(`The lid is printed with the chip's name and a batch number. This is the finished chip, in
-    the form every chip is sold in.`);
+  guide.say(`The lid is printed with the chip's name and a batch number. This is the finished chip,
+    ready for its final test.`);
   stage.focus(lidTop, { label: 'the finished chip', at: 'right', ring: false });
   await guide.next();
 
@@ -757,11 +757,12 @@ export async function step4(){
   const lineup = chipLineup(svg);
   await lineup.show();
   labExplore(lineup, {
-    text: `Every chip you can buy is packaged this way, and the device decides the package. A phone
-      needs a small, cool chip. An AI chip needs its memory as close to its dies as possible.`,
+    text: `Almost every chip is sold in a package, and the device decides which kind. A phone needs a small,
+      cool chip. An AI chip needs its memory as close to its dies as possible. A cheap chip often skips the
+      bumps and uses thin wires instead.`,
     prompt: 'Tap a chip to read about it.',
     items: [
-      { k: 'rp2040', label: 'RP2040', html: `A microcontroller from Raspberry Pi. It controls small gadgets, such as a thermostat, on well under a watt. Its die is about 2 mm², in a plastic package 7 mm square, and it costs about a dollar.` },
+      { k: 'rp2040', label: 'RP2040', html: `A microcontroller from Raspberry Pi. It controls small gadgets, such as a thermostat, on well under a watt. Its die is about 2 mm², in a plastic package 7 mm square. The die is not flipped: thin copper wires join it to the package. The tiny die and the simple wires help keep the price at about a dollar.` },
       { k: 'a18', label: 'A18 Pro', html: `The main chip in the iPhone 16 Pro. Its memory chip is stacked right on top of it to save space, and it works on a few watts, because a phone has no fan.` },
       { k: 'm4', label: 'M4', html: `Used in the MacBook Air and iPad Pro, with 28 billion transistors on one grey die. Its two dark memory chips sit beside the die. It uses about 5 W in an iPad and up to about 40 W in a Mac mini.` },
       { k: '9950x', label: 'Ryzen 9 9950X', html: `A desktop processor. Under its metal lid are three chiplets, shown dashed: two holding eight cores each, and one linking them to the rest of the PC. The substrate wires them together, with no interposer.` },
@@ -774,7 +775,8 @@ export async function step4(){
   const shapes = slideInPanel(svg, packagesHTML(), { lab: true });
   await lineup.swapTo(shapes);      // N-053: no flash of the stage between panels
   labExplore(shapes, {
-    text: `You will meet three package shapes in a lab.`,
+    text: `You will meet three package shapes in a lab. Inside cheap chips like these, the die usually faces up, and
+      thin wires join it to the package, because wires cost less than bumps.`,
     prompt: 'Tap a shape to read about it.',
     items: [
       { k: 'bga', label: 'BGA', html: `A ball grid array, the one you built, with solder balls in a grid underneath. The chip on a Basys 3 board has 236 balls under a 10 mm square.` },

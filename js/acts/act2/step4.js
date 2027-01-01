@@ -76,7 +76,7 @@ const ACT2_RECAP = {
         <path d="M${x + 70} ${y + 33} H${x + 84} V${y + 58} H${x + 26} V${y + 79} H${x + 36} M${x + 70} ${y + 85} H${x + 94} V${y + 66} H${x + 18} V${y + 39} H${x + 36}" fill="none" stroke="var(--blue)" stroke-width="1.3"/>
         <path d="M${x + 10} ${y + 27} H${x + 36} M${x + 10} ${y + 91} H${x + 36}" ${INK}/>
         ${smallText(x + 7, y + 24, 'S')}${smallText(x + 7, y + 105, 'R')}` },
-    { tag: 'STEP 2.4', name: 'A CPU LOOP', lines: ['FETCH, COMPUTE, STORE', 'ON EVERY BEAT'],
+    { tag: 'STEP 2.4', name: 'AN ADDING LOOP', lines: ['READ, ADD, STORE', 'ON EVERY BEAT'],
       art: (x, y) => `<rect x="${x + 8}" y="${y + 22}" width="46" height="26" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.1"/>
         <rect x="${x + 64}" y="${y + 22}" width="46" height="26" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.1"/>
         ${smallText(x + 31, y + 38, 'REG')}${smallText(x + 87, y + 38, 'ADD')}
@@ -226,8 +226,10 @@ export async function step4(){
 
   // critic pass (2026-11-04): the beat, and the rule it enforces, are one card
   guide.say(`The <b>clock</b> is a signal that pulses at a steady rate, and <b>one cycle is one
-    beat</b>. The register only takes a new value on a beat.${info(`Without that rule, the adder's
-    output would flow straight back into its own input, change the answer, and never settle.`)}`);
+    beat</b>. Each bit of this register has a few extra gates, often a second latch, so it
+    changes only at the moment of a beat. This is called a <b>flip-flop</b>.${info(`A plain SR latch would not work here,
+    because it changes as soon as its inputs change. The adder's output would flow straight back into its
+    own input, change the answer, and never settle.`)}`);
   stage.focus([clockG, clockWire, regTile.g], { label: 'one cycle = one beat', at: 'bottom' });
   await guide.next();
 
@@ -338,8 +340,8 @@ export async function step4(){
   phaseT.fetch = svgEl('text', { x: 350, y: 78, class: 'lbl' });
   phaseT.compute = svgEl('text', { x: 525, y: 60, class: 'lbl' });
   phaseT.store = svgEl('text', { x: 450, y: 292, class: 'lbl' });
-  phaseT.fetch.textContent = 'FETCH';
-  phaseT.compute.textContent = 'COMPUTE';
+  phaseT.fetch.textContent = 'READ';      // not "fetch": in a CPU that word means fetching the next instruction
+  phaseT.compute.textContent = 'ADD';
   phaseT.store.textContent = 'STORE';
   Object.keys(phaseT).forEach(k => phaseG.appendChild(phaseT[k]));
   setPhase(null);
@@ -348,8 +350,8 @@ export async function step4(){
   /* ================= CARD 11 — the phases, and run it =================
      Critic pass (2026-11-04): the phases are named on the card that runs them. */
 
-  guide.say(`Each cycle has three phases: fetch the number out of the register, compute the sum,
-    and store it back. Set an addend on the switches, then run three cycles.`);
+  guide.say(`Each cycle has three phases: read the number in the register, add the addend to it,
+    and store the answer back. Set an addend on the switches, then run three cycles.`);
 
   await flow.ask(async replay => {
     if (replay !== undefined){
@@ -504,11 +506,10 @@ export async function step4(){
      line is the instruction line. */
 
   const machine = [clockG, clockWire, regTile.g, addTile.g, regBits.g];
-  guide.aha(`Your loop just ran by itself: fetch, compute, store, and repeat. If it runs a few
-    billion times a second, you have a <b>CPU</b> (central processing unit, the chip that runs
-    programs).`,
-    `Here you chose each addend by hand. A program is a list of such steps that the chip reads
-     for itself, one instruction at a time.`);
+  guide.aha(`Your loop just ran by itself: read, add, store, and repeat. This is the part of a
+    <b>CPU</b> (central processing unit, the chip that runs programs) that does the calculating.`,
+    `You chose each addend by hand. A CPU reads a program from memory, one instruction at a
+     time, and each instruction tells the loop what to do next.`);
   stage.focus(machine, { label: 'your act 2 machine', at: 'top' });
   await guide.next();
 
@@ -518,7 +519,7 @@ export async function step4(){
   guide.say(`One copy of this loop, with the parts that steer it,${info(`The parts that steer it
     read each instruction and decide which numbers go where. Your hands did that job here.`)} is
     called a <b>core</b>. A laptop chip with 8 cores runs 8 of these loops side by side.`);
-  stage.focus(machine, { label: 'one loop = one core', at: 'top' });
+  stage.focus(machine, { label: 'the loop inside a core', at: 'top' });
   await guide.next();
 
   /* ================= CARD 19 — the hand-off to Act 3 =================

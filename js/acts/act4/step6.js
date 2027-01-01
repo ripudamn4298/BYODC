@@ -370,13 +370,14 @@ export async function step6(){
 
   /* Course restructure (2026-10-25): the last lab card reads a real headline with the act's
      parts. NVIDIA announced Rubin with 50 petaflops of FP4 and 288 GB of HBM4 (GTC 2025);
-     FP4 maths runs on the Tensor Cores. 50 PF = 50 × 10^15 = 50,000 trillion a second. */
+     FP4 maths runs on the Tensor Cores. NVIDIA's own table marks 50 PF as sparse and 35 PF
+     as dense (nvidia.com, Vera Rubin NVL72 specs, checked 2027-01-01). */
   const news = slideInPanel(svg3, labHeadline(), { lab: true });
   news.focus(null);
   await card.swapTo(news);
-  guide.lab(`Now you can read a headline like this. 50 petaflops of FP4 is 50,000 trillion
-    operations a second on 4-bit numbers, from the Tensor Cores. 288 GB is what the HBM stacks
-    beside the die hold.`);
+  guide.lab(`Now you can read a headline like this. 288 GB is what the HBM stacks hold. 50 petaflops of
+    FP4 (4-bit numbers) includes sums that are skipped because a number is zero. Without
+    them it is 35, and that is the figure to compare.`);
   // critic pass (2026-11-04): the server and the dev kit are there on request
   if (!await guide.labMore()){ await news.hide(); return; }
 

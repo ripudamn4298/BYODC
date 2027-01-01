@@ -246,7 +246,7 @@ export async function step1(){
   /* ================= cards ================= */
 
   // Critic pass (2026-11-04): the hand-in from Act 2 and the reason for the crystal are one card.
-  guide.say(`In Act 2 you built a small processor as a drawing. To make it real, every transistor
+  guide.say(`In Act 2 you built the calculating part of a CPU as a drawing. To make it real, every transistor
     has to sit on silicon that is one unbroken crystal, the ordered grid of atoms from Act 1. Here
     you grow that crystal, then slice it into thin discs called wafers.`);
   stage.focus(rigG, { label: 'crystal puller', at: 'right' });

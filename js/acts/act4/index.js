@@ -136,7 +136,7 @@ export const ACT4 = [
           `At 128 by 128, the array does 64 per crossing.`,
           `Google's first TPU (in use from 2015) had a 256 by 256 array, which does 128 per crossing.`,
         ] },
-        `Fetching a fresh weight for every multiply would have drawn about 7,500 watts, as much as three kettles. The whole chip drew about 40 watts, because it used each weight about 1,350 times.`,
+        `Fetching a fresh weight for every multiply would have drawn about 7,500 watts, as much as three kettles. The whole chip drew about 40 watts, because it parked each weight and used it many times.`,
       ],
       working: [
         `Multiplies per crossing = N × N ÷ (2 × N) = N ÷ 2.`,
@@ -145,6 +145,7 @@ export const ACT4 = [
         `A 2 by 2 array gives 4 ÷ 4 = 1 multiply per crossing. A 128 by 128 array gives 16,384 ÷ 256 = 64 multiplies per crossing. A 256 by 256 array gives 65,536 ÷ 512 = 128 multiplies per crossing.`,
         `The TPU had 256 × 256 = 65,536 multipliers and a clock of 700 million cycles a second, so it did 65,536 × 700,000,000 ≈ 46 trillion multiplies a second (Jouppi and others, 2017).`,
         `Its weight memory delivered 34 billion bytes a second, and each 8-bit weight is one byte. 46,000,000,000,000 ÷ 34,000,000,000 ≈ 1,350 multiplies for every weight fetched, which is the figure the 2017 paper gives.`,
+        `Most of Google's real programs fell short of that. The ones that made up 90 percent of the TPU's work used each weight only 64 to 200 times, so the array often stood waiting. Across the six programs in the paper, it spent about 43 percent of its cycles waiting for weights.`,
         `The 128 counts one cycle of the array. The 1,350 counts every cycle a weight stays parked, which is why it is larger.`,
         `In step 3's numbers, a separate memory chip costs about 1,300 picojoules for every 64 bits, so each 8-bit weight costs 1,300 ÷ 8 ≈ 162 picojoules.`,
         `Fetching a fresh weight for every multiply would cost 46 trillion × 162 picojoules a second ≈ 7,460 watts, which is about 7,500 watts. A kettle draws about 2,500 watts, and 7,500 ÷ 2,500 = 3.`,

@@ -746,9 +746,11 @@ export async function step2(){
   await Anim.tween(420, p => { moore.style.opacity = p.toFixed(2); });
 
   // critic pass (2026-11-04): the node and what its name means are one card
-  guide.say(`Shorter light prints smaller shapes, so more transistors fit in the same area. Each new
-    generation is called a <b>process node</b>, with a name such as 5 nm or 3 nm. The name started as
-    the gate's length, but today no part of a 3 nm chip is 3 nm long.`);
+  guide.say(`Smaller shapes fit more transistors in the same area. Each new generation is called a
+    <b>process node</b>, with a name such as 5 nm or 3 nm. The name started as the gate's length, but
+    today no part of a 3 nm chip is 3 nm long.${info(`A new node does not always need shorter light. From about
+    90 nm down to the first 7 nm chips, the light stayed at 193 nanometres. Chipmakers printed finer shapes
+    by putting water under the lens and by printing one layer in several passes.`)}`);
   stage2.focus(moore.querySelector('[data-chip="a17"]'), { label: 'a 3 nm chip', at: 'left' });
   await guide.next();
 

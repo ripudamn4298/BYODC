@@ -1,4 +1,4 @@
-// ACT 5 · STEP 3 (file step4.js, seed key 5:network) — "How do you wire the racks so one failure does not stop the job?"
+// ACT 5 · STEP 3 (file step4.js, seed key 5:network) — "How do you wire the racks so a failed switch does not stop the job?"
 // (was "Wire it so a failure does not stop it").
 // Rebuilt to the micro-learning contract in DESIGN_MAKEOVER.md §2 and the card script in
 // ACT5_MAKEOVER.md §3 "Step 4". The old step ("One machine, many rooms") is the source:
@@ -13,8 +13,9 @@
 // trade cards are merged, and the rack-1-to-rack-4 card (a repeat of the hop) is cut.
 //
 // The two link counts, both derived from the topology actually drawn here:
-//   leaf-spine  = 2 cables per rack, so 2n. 4 racks → 8 (counted on the board),
-//                 40 → 80, 4,000 → 8,000.
+//   leaf-spine  = 2 cables per rack for each layer of switches above the racks. 4 racks → 8
+//                 (counted on the board), 40 → 80. A 64-port switch caps two layers at
+//                 32 × 64 = 2,048 links, so 4,000 racks (8,000 links) need three: 3 × 8,000 = 24,000.
 //   all-to-all  = n(n−1)/2, the rule the step before ended on. 4 → 6, 40 → 780,
 //                 4,000 → 7,998,000.
 // Both are quoted for the same rack counts, and both are drawn on the stage.
@@ -105,7 +106,7 @@ function hintLater(ms, node, s){
 
 export async function step4(){
   // Course restructure (2026-10-25): the steps were reordered, so this one is step 3
-  guide.title('STEP 3 / 5', 'How do you wire the racks so <em>one failure does not stop the job?</em>');
+  guide.title('STEP 3 / 5', 'How do you wire the racks so <em>a failed switch does not stop the job?</em>');
   guide.cards();
 
   const stage = newStage('23', 'Act 4\'s map of where numbers wait, grown by two rings, then racks wired up to switches');
@@ -149,10 +150,10 @@ export async function step4(){
   await fadeIn([board.g], 360);
 
   // critic pass (2026-11-04): the switch and the shape are one card
-  guide.say(`Racks never connect directly to each other. Each connects up to a <b>switch</b>,${info(`A network
-    switch passes data between whatever plugs into it. It is not the transistor switch from Act 1.`)} with racks
-    along the bottom and switches across the top. This shape is called <b>leaf-spine</b>: the racks are the
-    leaves and the switches are the spine.`);
+  guide.say(`Racks never connect directly to each other. Each rack has its own network <b>switch</b>,${info(`A network
+    switch passes data between whatever plugs into it. It is not the transistor switch from Act 1.`)} called a
+    leaf. Every leaf links up to the switches across the top, which are called the spine. This shape is called
+    <b>leaf-spine</b>.`);
   stage.focus(board.g, { label: 'leaf-spine', at: 'top', ring: false });
   await guide.next();
 
@@ -170,7 +171,7 @@ export async function step4(){
   }
   refreshCables();
 
-  guide.say(`One trip through a switch is a <b>hop</b>, so up from a rack and down to another is two.
+  guide.say(`One link between two switches is a <b>hop</b>, so up from a rack and down to another is two.
     <b>Your goal is for every rack to reach every other in at most two hops.</b> Click a rack, then a
     switch: every rack needs one link to each switch.`);
 
@@ -209,18 +210,21 @@ export async function step4(){
   text(table, T.colA, T.head, 'ALL-TO-ALL', 'lbl-strong');
   text(table, T.colA, T.sub, 'n(n−1)/2', 'lbl-faint');
   text(table, T.colB, T.head, 'THIS FABRIC', 'lbl-strong');
-  text(table, T.colB, T.sub, '2n', 'lbl-faint');
+  text(table, T.colB, T.sub, '2n PER LAYER ABOVE THE RACKS', 'lbl-faint');
   text(table, T.lab, T.r1, '40 RACKS', 'lbl', 'end');
   text(table, T.colA, T.r1, '780', 'lbl-strong');
   text(table, T.colB, T.r1, '80', 'lbl-strong');
   text(table, T.lab, T.r2, '4,000 RACKS', 'lbl', 'end');
   text(table, T.colA, T.r2, '7,998,000', 'lbl-strong');
-  text(table, T.colB, T.r2, '8,000', 'lbl-strong');
+  text(table, T.colB, T.r2, '24,000', 'lbl-strong');
   await fadeIn([table], 340);
 
   // critic pass (2026-11-04): the name and the count are one card
-  guide.say(`All this wiring is called the <b>fabric</b>. It takes two links per rack, however many racks there
-    are: forty racks need 80, against 780 all-to-all, and 4,000 racks need 8,000, against 7,998,000.`);
+  guide.say(`All this wiring is called the <b>fabric</b>. With two links per rack, forty racks need 80, against
+    780 all-to-all. One switch takes only 64 links, so 4,000 racks need three layers of switches above them:
+    about 24,000 links, against 7,998,000.${info(`Two links per rack keeps this drawing simple. A real rack of 64 GPUs has
+    about 64, one link of 400 gigabits a second for each GPU, so a cluster needs extra layers of switches much
+    sooner.`)}`);
   stage.focus(docOrder([...cables, table]), { label: 'links needed', at: 'left' });
   await guide.next();
 
@@ -355,7 +359,8 @@ export async function step4(){
   stage2.clearFocus();
   guide.aha(`The bar filled. The cheaper hall stalled because each rack had only one way out. The fabric you
     wired first gives every rack two, so either switch can fail and the job keeps running.`,
-    `The name for that is design for failure.`);
+    `This is called design for failure. Most failures are in the GPUs, so the job also saves its progress
+     often. Each save is a <b>checkpoint</b>, and the job restarts from the last one.`);
   await guide.next();
 
   /* ============ IN THE LAB — real switches, a patch panel, a failed link ============ */
