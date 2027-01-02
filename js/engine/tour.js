@@ -17,7 +17,8 @@ const mark = what => { try { localStorage.setItem(KEY, JSON.stringify({ ...seen(
 const done = what => !!seen()[what];
 
 // localhost:4821/?tour shows it all again, for reviewing it
-if (new URLSearchParams(location.search).has('tour')){
+const REVIEW = new URLSearchParams(location.search).has('tour');
+if (REVIEW){
   try { localStorage.removeItem(KEY); } catch { /* storage off */ }
 }
 
@@ -106,7 +107,8 @@ function lastStop(){
 }
 
 export const tour = {
-  landingDue(){ return !done('landing'); },
+  /* someone with a saved run goes straight in, unless ?tour asked to see it again */
+  landingDue(hasSavedRun){ return !done('landing') && (REVIEW || !hasSavedRun); },
 
   /* runs on the landing page and ends there: their next click on an act opens the course */
   async landing(){

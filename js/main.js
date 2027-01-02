@@ -83,7 +83,7 @@ async function startGame(actId = 1, startAt = 0, replay = {}){
   SFX.init(); SFX.click();
   // a new visitor's first start: a look round the page, and they stay on it. Their next click on an
   // act opens the course. Someone resuming a saved run goes straight in.
-  if (tour.landingDue() && !progress.load() && !replay.queue){
+  if (tour.landingDue(!!progress.load()) && !replay.queue){
     await tour.landing();
     starting = false;
     return;

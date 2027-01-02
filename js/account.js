@@ -174,7 +174,7 @@ export const account = {
           <div class="acct-kicker acct-pick-h">CHOOSE YOUR BUDDY</div>
           <div class="acct-pick" role="radiogroup" aria-label="buddy"></div>
           <p class="acct-err" hidden></p>
-          <div class="acct-actions"><button class="btn primary" type="submit">Start building ▸</button></div>
+          <div class="acct-actions"><button class="btn primary" type="submit">Continue ▸</button></div>
         </form>`);
       const form = box.querySelector('form'), input = form.nick, err = form.querySelector('.acct-err');
       const pick = form.querySelector('.acct-pick');
